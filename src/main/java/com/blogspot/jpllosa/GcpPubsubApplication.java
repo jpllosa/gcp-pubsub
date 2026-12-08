@@ -1,5 +1,6 @@
 package com.blogspot.jpllosa;
 
+import com.blogspot.jpllosa.service.StoreReader;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.integration.annotation.MessagingGateway;
@@ -25,6 +26,9 @@ import org.springframework.beans.factory.annotation.Qualifier;
 @SpringBootApplication
 @RestController
 public class GcpPubsubApplication {
+
+	@Autowired
+	private StoreReader storeReader;
 
 	public static void main(String[] args) {
 		SpringApplication.run(GcpPubsubApplication.class, args);
@@ -71,6 +75,7 @@ public class GcpPubsubApplication {
 	@ServiceActivator(inputChannel = "gcpPubsubInputChannel")
 	public void messageReceiver(String message) {
 		System.out.println("Message received: " + message);
+		storeReader.refetchStores();
 	}
 
 
